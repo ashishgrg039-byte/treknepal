@@ -1,0 +1,213 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Blog | TrekNepal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="blog-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg trek-navbar">
+    <div class="container">
+
+        <a class="navbar-brand trek-brand" href="/">
+            Trek<span>Nepal.</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/treks/">Treks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/blog/">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/login/">Login</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+
+    <div class="container">
+        <div class="blog-hero-content">
+
+            <span class="blog-hero-label">
+                STORIES FROM THE HIMALAYAS
+            </span>
+
+            <h1>Explore. Discover. Get Inspired.</h1>
+
+            <p>
+                Discover trekking guides, travel stories and helpful tips
+                to make your next Nepal adventure unforgettable.
+            </p>
+
+            <a href="#blog-posts" class="blog-hero-btn">
+                Explore Stories →
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- BLOG POSTS -->
+<section class="blog-posts-section" id="blog-posts">
+
+    <div class="container">
+
+        <div class="blog-section-heading">
+            <span class="trek-section-label">TRAVEL JOURNAL</span>
+
+            <h2>Latest Stories & Guides</h2>
+
+            <p>
+                Get useful information, inspiration and advice
+                for exploring the beautiful Himalayas.
+            </p>
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for post in posts %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="blog-card">
+
+                        <!-- BLOG IMAGE -->
+                        <div class="blog-card-image">
+
+                            {% if post.cover_image %}
+                                <img src="{{ post.cover_image.url }}"
+                                     alt="{{ post.title }}">
+                            {% else %}
+                                <div class="blog-image-placeholder">
+                                    <span>🏔️</span>
+                                    <p>TrekNepal Travel Journal</p>
+                                </div>
+                            {% endif %}
+
+                            <span class="blog-category-badge">
+                                {{ post.category.name }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- BLOG CONTENT -->
+                        <div class="blog-card-body">
+
+                            <div class="blog-post-meta">
+                                <span>✍️ {{ post.author.username }}</span>
+                                {% if post.published_at %}
+                                    <span>📅 {{ post.published_at|date:"M d, Y" }}</span>
+                                {% endif %}
+                            </div>
+
+                            <h3>{{ post.title }}</h3>
+
+                            <p class="blog-excerpt">
+                                {{ post.excerpt|truncatewords:25 }}
+                            </p>
+
+                            <a href="{% url 'post_detail' post.slug %}"
+                               class="blog-read-more">
+                                Read Full Story
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12">
+
+                    <div class="blog-empty-state">
+                        <span>📖</span>
+
+                        <h3>No Stories Available Yet</h3>
+
+                        <p>
+                            Our travel journal is being prepared.
+                            Please check back soon for new stories.
+                        </p>
+
+                        <a href="/" class="blog-hero-btn">
+                            Back to Home
+                        </a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BLOG CTA -->
+<section class="blog-bottom-cta">
+
+    <div class="container">
+
+        <h2>Every Journey Has a Story</h2>
+
+        <p>
+            Get inspired, prepare for your next adventure
+            and discover the beauty of Nepal.
+        </p>
+
+        <a href="/treks/" class="blog-hero-btn">
+            Discover Trekking Destinations →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="trek-footer">
+    <div class="container">
+        <p>&copy; 2026 TrekNepal. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

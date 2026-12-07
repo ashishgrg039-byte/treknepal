@@ -1,0 +1,117 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TrekNepal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="login-page">
+
+<nav class="trek-navbar">
+    <div class="container">
+        <a href="/" class="trek-brand">Trek<span>Nepal.</span></a>
+
+        <div class="trek-nav-links">
+            <a href="/">Home</a>
+            <a href="/treks/">Explore Treks</a>
+            <a href="/blog/">Travel Blog</a>
+        </div>
+    </div>
+</nav>
+
+<main class="login-main">
+    <div class="login-wrapper">
+
+        <div class="login-image">
+            <div class="login-image-overlay">
+                <span class="login-eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+
+                <h1>Find Your Path.<br>Discover Nepal.</h1>
+
+                <p>
+                    Explore breathtaking Himalayan destinations,
+                    discover inspiring travel stories, and make
+                    every journey unforgettable.
+                </p>
+
+                <div class="login-image-bottom">
+                    <span>✦</span> Explore the beauty of Nepal
+                </div>
+            </div>
+        </div>
+
+        <div class="login-form-panel">
+
+            <div class="login-form-content">
+
+                <div class="login-icon">🏔️</div>
+
+                <span class="login-eyebrow">WELCOME BACK</span>
+
+                <h2>Login to TrekNepal</h2>
+
+                <p class="login-subtitle">
+                    Your Himalayan adventure is waiting for you.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="login-field">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                    </div>
+
+                    <div id="message" class="login-message mb-3"></div>
+
+                    <button type="submit" class="login-submit-btn">
+                        Login to Your Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>READY FOR YOUR NEXT JOURNEY?</span>
+                </div>
+
+                <p class="login-admin-note">
+                    Don't have an account? Contact the administrator.
+                </p>
+
+                <a href="/" class="login-back-link">← Back to homepage</a>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="login-footer">
+    <p>&copy; 2026 TrekNepal. All rights reserved.</p>
+    <span>Made for mountain lovers ♥</span>
+</footer>
+
+<script src="{% static 'js/login.js' %}"></script>
+
+</body>
+</html>

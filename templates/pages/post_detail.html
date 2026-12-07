@@ -1,0 +1,319 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ post.title }} | TrekNepal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="post-detail-page">
+
+<!-- HIMALAYAN HERO SECTION -->
+<header class="post-detail-header">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg post-hero-navbar">
+        <div class="container">
+
+            <a class="navbar-brand trek-brand" href="/">
+                Trek <span>Nepal.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/treks/">Treks</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/blog/">Blog</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login/">Login</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- BACK TO BLOG -->
+    <div class="container">
+
+        <a href="{% url 'blog_list' %}" class="post-back-link">
+            ← Back to Travel Blog
+        </a>
+
+    </div>
+
+
+    <!-- ARTICLE TITLE -->
+    <div class="container">
+
+        <div class="post-header-content">
+
+            <span class="post-category">
+                {{ post.category.name }}
+            </span>
+
+            <h1>{{ post.title }}</h1>
+
+            <div class="post-author-info">
+
+                <span>
+                    🏔️ Written by {{ post.author.username }}
+                </span>
+
+                {% if post.published_at %}
+                    <span>
+                        📅 {{ post.published_at|date:"F d, Y" }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ARTICLE COVER IMAGE -->
+{% if post.cover_image %}
+
+<section class="post-cover-section">
+    <div class="container">
+
+        <img src="{{ post.cover_image.url }}"
+             alt="{{ post.title }}"
+             class="post-cover-image">
+
+    </div>
+</section>
+
+{% endif %}
+
+
+<!-- ARTICLE CONTENT -->
+<section class="post-content-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <article class="post-content-card">
+
+                    <div class="post-article-body">
+                        {{ post.body|linebreaks }}
+                    </div>
+
+
+                    <!-- RELATED TREK -->
+                    {% if post.trek %}
+
+                    <div class="post-related-trek">
+
+                        <span class="trek-section-label">
+                            RELATED DESTINATION
+                        </span>
+
+                        <h3>Explore This Trek</h3>
+
+                        <p>
+                            Interested in visiting this destination?
+                            Discover more information about
+                            {{ post.trek.name }}.
+                        </p>
+
+                        <a href="{% url 'trek_detail' post.trek.slug %}"
+                           class="post-related-link">
+                            Explore {{ post.trek.name }} →
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+
+                </article>
+
+
+                <!-- COMMENTS -->
+                <section class="post-comments-section" id="comments">
+
+                    <span class="trek-section-label">
+                        COMMUNITY DISCUSSION
+                    </span>
+
+                    <h2>Traveler Comments</h2>
+
+                    <p class="post-comments-subtitle">
+                        Read what other travelers think and share your thoughts.
+                    </p>
+
+
+                    {% for comment in comments %}
+
+                    <div class="post-comment-card">
+
+                        <div class="post-comment-header">
+
+                            <h5>
+                                👤 {{ comment.user.username }}
+                            </h5>
+
+                            <small>
+                                {{ comment.created_at|date:"F d, Y" }}
+                            </small>
+
+                        </div>
+
+                        <div class="post-comment-body">
+                            {{ comment.body|linebreaks }}
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="post-no-comments">
+
+                        <span>💬</span>
+
+                        <h5>No Comments Yet</h5>
+
+                        <p>
+                            Be the first to share your thoughts about this story!
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+
+                    <!-- COMMENT FORM -->
+                    <div class="post-comment-form-card">
+
+                        <h3>Leave a Comment</h3>
+
+                        <p>
+                            Share your thoughts and connect with other travelers.
+                        </p>
+
+                        <form id="commentForm" data-post-id="{{ post.id }}">
+
+                            <div class="mb-4">
+
+                                <label for="commentBody" class="form-label">
+                                    Your Comment
+                                </label>
+
+                                <textarea
+                                    id="commentBody"
+                                    class="form-control post-comment-input"
+                                    rows="5"
+                                    placeholder="Write your thoughts here..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                            <div id="commentMessage" class="mb-3"></div>
+
+                            <button type="submit" class="post-submit-comment">
+                                Submit Comment →
+                            </button>
+
+                        </form>
+
+                        <div class="post-comment-notice">
+                            ℹ️ You must be logged in to comment.
+                            Comments appear after admin approval.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM CTA -->
+<section class="blog-bottom-cta">
+
+    <div class="container">
+
+        <h2>Keep Exploring Nepal</h2>
+
+        <p>
+            Discover more travel stories, trekking guides and
+            beautiful destinations.
+        </p>
+
+        <a href="{% url 'blog_list' %}" class="blog-hero-btn">
+            Read More Stories →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="trek-footer">
+
+    <div class="container">
+        <p>&copy; 2026 TrekNepal. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'js/comments.js' %}"></script>
+
+</body>
+</html>
+
+.post-detail-header {
+    background:
+        linear-gradient(
+            rgba(8, 48, 36, 0.48),
+            rgba(8, 48, 36, 0.72)
+        ),
+        url("/static/images/blog-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
